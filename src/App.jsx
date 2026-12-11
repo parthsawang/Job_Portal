@@ -1,7 +1,9 @@
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-
+import { ThemeProvider } from "./components/theme-provider";
 import AppLayout from './layouts/app-layout';
+
+
 
 import {
   LandingPage,
@@ -52,7 +54,12 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  
+  return (
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+      <RouterProvider router={router} />
+    </ThemeProvider>
+  );
 }
 
 export default App;
