@@ -21,16 +21,16 @@ const LandingPage = () => {
         </p>
       </section>
       <div className="flex gap-6 justify-center">
-        <Link to={"/jobs"}>
-          <Button variant="blue" size="xl">
+        <Button asChild variant="blue" size="xl">
+          <Link to="/jobs">
             Find Jobs
-          </Button>
-        </Link>
-        <Link to={"/post-job"}>
-          <Button variant="destructive" size="xl">
+          </Link>
+        </Button>
+        <Button asChild variant="destructive" size="xl">
+          <Link to="/post-job">
             Post a Job
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </main>
   );
