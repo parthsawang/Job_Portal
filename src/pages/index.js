@@ -1,5 +1,6 @@
 export { default as LandingPage } from "./LandingPage";
 export { default as Onboarding } from "./Onboarding";
+export { default as SignInPage } from "./SignInPage";
 
 export { default as JobListing } from "./Jobs/job-listing";
 export { default as Job } from "./Jobs/job";

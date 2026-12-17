@@ -1,19 +1,10 @@
 
 import { Link } from "react-router-dom";
-import { Show, SignInButton, UserButton } from "@clerk/react";
+import { Show, UserButton } from "@clerk/react";
 import { Heart, PenBox, BriefcaseBusiness } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { useState } from "react";
 
 function Header() {
-  const [showSignIn, setShowSignIn] = useState(false);
-
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
-      setShowSignIn(false);
-    }
-  };
-
   return (
     <>
       <nav className="py-4 flex justify-between items-center">
@@ -23,11 +14,8 @@ function Header() {
 
         <div className="flex gap-8">
           <Show when="signed-out">
-            <Button
-              variant="outline"
-              onClick={() => setShowSignIn(true)}
-            >
-              Login
+            <Button asChild variant="outline">
+              <Link to="/sign-in">Login</Link>
             </Button>
           </Show>
 
@@ -63,20 +51,6 @@ function Header() {
           </Show>
         </div>
       </nav>
-
-      {showSignIn && (
-        <div
-          className="fixed inset-0 flex items-center justify-center bg-black/50"
-          onClick={handleOverlayClick}
-        >
-          <div className="bg-white p-6 rounded-xl">
-            <SignInButton
-              signUpForceRedirectUrl="/onboarding"
-              fallbackRedirectUrl="/onboarding"
-            />
-          </div>
-        </div>
-      )}
     </>
   );
 }

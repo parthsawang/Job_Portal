@@ -1,6 +1,7 @@
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ThemeProvider } from "./components/theme-provider";
+import ProtectedRoute from './components/protected-route';
 import AppLayout from './layouts/app-layout';
 
 
@@ -8,6 +9,7 @@ import AppLayout from './layouts/app-layout';
 import {
   LandingPage,
   Onboarding,
+  SignInPage,
   JobListing,
   Job,
   PostJob,
@@ -26,28 +28,48 @@ const router = createBrowserRouter([
         element: <LandingPage />,
       },
       {
-        path: '/onboarding',
-        element: <Onboarding />,
+        path: '/sign-in/*',
+        element: <SignInPage />,
       },
+      
       {
-        path: '/jobs',
-        element: <JobListing />,
-      },
-      {
-        path: '/job/:id',
-        element: <Job />,
-      },
-      {
-        path: '/post-job',
-        element: <PostJob />,
-      },
-      {
-        path: '/saved-jobs',
-        element: <SavedJobs />,
-      },
-      {
-        path: '/my-jobs',
-        element: <MyJobs />,
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: '/onboarding',
+            element: <Onboarding />,
+          },
+          {
+            element: <ProtectedRoute allowedRoles={['candidate']} />,
+            children: [
+              {
+                path: '/jobs',
+                element: <JobListing />,
+              },
+              {
+                path: '/job/:id',
+                element: <Job />,
+              },
+              {
+                path: '/saved-jobs',
+                element: <SavedJobs />,
+              },
+            ],
+          },
+          {
+            element: <ProtectedRoute allowedRoles={['recruiter']} />,
+            children: [
+              {
+                path: '/post-job',
+                element: <PostJob />,
+              },
+              {
+                path: '/my-jobs',
+                element: <MyJobs />,
+              },
+            ],
+          },
+        ],
       },
     ],
   },
