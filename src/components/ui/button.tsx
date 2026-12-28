@@ -49,6 +49,7 @@ const Button = React.forwardRef<HTMLElement, ButtonProps>(
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
+      nativeButton={!asChild}
       ref={ref}
       render={asChild ? React.Children.only(children) : render}
       {...props}
