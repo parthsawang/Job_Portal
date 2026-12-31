@@ -17,7 +17,7 @@ export async function getJobs(
   }
 
   if(searchQuery){
-    query = query.eq("title" , `%${searchQuery}`);
+    query = query.ilike("title", `%${searchQuery}%`);
   }
 
   const { data, error } = await query;

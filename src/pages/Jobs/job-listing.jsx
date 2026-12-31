@@ -43,7 +43,7 @@ const JobListing = () => {
         <div>
           {jobs?.length ? (
             jobs.map((job) => (
-              <span key={job.id ?? job.title}>{job.title}</span>
+              <span key={job.id ?? job.title}>{} {job.title}</span>
             ))
           ) : (
             <p>No jobs found.</p>

@@ -40,7 +40,7 @@ export default function useFetch() {
 
         setData(null);
         setError(normalizedError);
-        throw normalizedError;
+        return null;
       } finally {
         setIsLoading(false);
       }
@@ -52,5 +52,6 @@ export default function useFetch() {
     fetchWithToken,
     isLoading,
     error,
+    data,
   };
 }
