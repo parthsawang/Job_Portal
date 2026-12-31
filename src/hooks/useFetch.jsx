@@ -7,21 +7,22 @@ export default function useFetch() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [data, setData] = useState(null);
 
   const fetchWithToken = useCallback(
     async (request, ...args) => {
-      if (!isLoaded) {
-        throw new Error("Authentication is still loading.");
-      }
-
-      if (!isSignedIn) {
-        throw new Error("You must be signed in.");
-      }
-
       setIsLoading(true);
       setError(null);
 
       try {
+        if (!isLoaded) {
+          throw new Error("Authentication is still loading.");
+        }
+
+        if (!isSignedIn) {
+          throw new Error("You must be signed in.");
+        }
+
         const accessToken = await getToken({
           template: "supabase",
         });
@@ -30,11 +31,14 @@ export default function useFetch() {
           throw new Error("Unable to retrieve Supabase access token.");
         }
 
-        return await request(accessToken, ...args);
+        const result = await request(accessToken, ...args);
+        setData(result);
+        return result;
       } catch (err) {
         const normalizedError =
           err instanceof Error ? err : new Error(String(err));
 
+        setData(null);
         setError(normalizedError);
         throw normalizedError;
       } finally {

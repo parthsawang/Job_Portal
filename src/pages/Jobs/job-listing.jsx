@@ -1,36 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useUser } from "@clerk/react";
 import useFetch from "../../hooks/useFetch";
 import { getJobs } from "../../api/apijobs";
 import { BarLoader } from "react-spinners";
 
 const JobListing = () => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [location, setLocation] = useState("");
-  const [company_id, setCompany_id] = useState("");
-
-  const { isLoaded, isSignedIn, user } = useUser();
+  const { isLoaded } = useUser();
   const {
     fetchWithToken: fnJobs,
     isLoading: loadingJobs,
     data: jobs,
-  } = useFetch(getJobs, {
-    location,
-    company_id,
-    searchQuery,
-  });
+    error: jobsError,
+  } = useFetch();
 
   useEffect(() => {
     if (isLoaded) {
-      console.log("Current Clerk user:", isSignedIn && user ? [user] : []);
+      fnJobs(getJobs);
     }
-  }, [isLoaded, isSignedIn, user]);
-
-  useEffect(() => {
-    if (isLoaded) {
-      fnJobs();
-    }
-  }, [isLoaded, location, company_id, searchQuery, fnJobs]);
+  }, [isLoaded, fnJobs]);
 
   if (!isLoaded) {
     return <BarLoader className="mb-4" width="100%" color="#36d7b7" />;

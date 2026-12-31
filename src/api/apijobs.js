@@ -19,7 +19,7 @@ export async function getJobs(
   if(searchQuery){
     query = query.eq("title" , `%${searchQuery}`);
   }
-  
+
  const {data , error } = await query;
   if (error) {
     throw error;
