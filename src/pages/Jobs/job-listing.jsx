@@ -35,7 +35,11 @@ const JobListing = () => {
         )}
       </div>
 
-      {!loadingJobs && (
+      {!loadingJobs && jobsError && (
+        <p role="alert">Unable to load jobs: {jobsError.message}</p>
+      )}
+
+      {!loadingJobs && !jobsError && (
         <div>
           {jobs?.length ? (
             jobs.map((job) => (
