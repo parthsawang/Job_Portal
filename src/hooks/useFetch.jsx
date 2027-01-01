@@ -35,8 +35,15 @@ export default function useFetch() {
         setData(result);
         return result;
       } catch (err) {
+        const errorMessage =
+          typeof err === "object" &&
+          err !== null &&
+          "message" in err &&
+          typeof err.message === "string"
+            ? err.message
+            : String(err);
         const normalizedError =
-          err instanceof Error ? err : new Error(String(err));
+          err instanceof Error ? err : new Error(errorMessage);
 
         setData(null);
         setError(normalizedError);
