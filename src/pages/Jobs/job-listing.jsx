@@ -41,7 +41,7 @@ const JobListing = () => {
       )}
 
       {!loadingJobs && !jobsError && (
-        <div>
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 sm:grid-cols-2 xl:grid-cols-3">
           {jobs?.length ? (
             jobs.map((job) => {
               return <JobCard key={job.id} job={job} />
