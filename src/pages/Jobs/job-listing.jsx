@@ -3,6 +3,7 @@ import { useUser } from "@clerk/react";
 import useFetch from "../../hooks/useFetch";
 import { getJobs } from "../../api/apijobs";
 import { BarLoader } from "react-spinners";
+import  JobCard from "../../components/Job-card"
 
 const JobListing = () => {
   const { isLoaded } = useUser();
@@ -42,9 +43,9 @@ const JobListing = () => {
       {!loadingJobs && !jobsError && (
         <div>
           {jobs?.length ? (
-            jobs.map((job) => (
-              <span key={job.id ?? job.title}>{} {job.title}</span>
-            ))
+            jobs.map((job) => {
+              return <JobCard key={job.id} job={job} />
+            })
           ) : (
             <p>No jobs found.</p>
           )}
