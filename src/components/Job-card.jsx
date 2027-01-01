@@ -1,5 +1,4 @@
 
-import { useUser } from '@clerk/react'
 import {
     Card,
     CardContent,
@@ -7,17 +6,18 @@ import {
     CardTitle,
 } from '@/components/ui/card'
 import { MapPinIcon, Trash2Icon } from 'lucide-react'
+import companies from '@/data/companies.json'
 
 function JobCard({
     job,
-    isMyJob = false,
-    savedInit = false,
-    onJobSaved = () => {}
+    isMyJob = false
 }) {
-    const { user } = useUser()
-
     const description = job.description || ''
     const shortDescription = description.split('.')[0]
+    const companyLogo = companies.find(
+        ({ name }) =>
+            name.toLowerCase() === job.company?.name?.trim().toLowerCase()
+    )?.path
 
     return (
         <Card>
@@ -37,10 +37,10 @@ function JobCard({
 
             <CardContent className="flex flex-col gap-4 flex-1">
                 <div>
-                    {job.company?.logo_url && (
+                    {companyLogo && (
                         <img
-                            src={job.company.logo_url}
-                            className="h-6"
+                            src={companyLogo}
+                            className="h-8 max-w-32 object-contain"
                             alt={`${job.company.name || job.title} logo`}
                         />
                     )}
